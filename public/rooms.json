@@ -7,7 +7,7 @@
     { "id": "4", "label": "Room 4", "available": false },
     { "id": "5", "label": "Room 5", "available": false },
     { "id": "6", "label": "Room 6", "available": true },
-    { "id": "A", "label": "Room A", "available": false },
+    { "id": "A", "label": "Room A", "available": true },
     { "id": "B", "label": "Room B", "available": false }
   ]
 }
