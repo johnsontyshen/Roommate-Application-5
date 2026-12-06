@@ -1,0 +1,7 @@
+{
+  "name": "roommate-application-3280e5th",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": { "dev": "vercel dev", "test": "node test/validate.test.js" },
+  "dependencies": { "nodemailer": "^6.9.16" }
+}

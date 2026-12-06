@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roommate Rental Application – 3280 E 5th Avenue</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="card">
+  <h1>Roommate Rental Application</h1>
+  <p class="addr">3280 E 5th Avenue, Vancouver, BC, V5M 1P3</p>
+  <p class="notice"><strong>IMPORTANT:</strong> Completing this application does not guarantee you the room. The room remains available until a deposit is paid. The room will be held for you only after the deposit is paid.</p>
+  <p class="all-req">All fields are required.</p>
+
+  <form id="form" novalidate>
+    <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <h2>Room</h2>
+    <div class="field">
+      <label for="room">Room</label>
+      <select id="room" name="room"><option value="">Select a room…</option></select>
+      <figure id="roomPhoto" hidden>
+        <img id="roomImg" alt="">
+        <figcaption id="roomCap"></figcaption>
+      </figure>
+    </div>
+    <div class="row">
+      <div class="field"><label for="moveIn">Move-in date</label><input type="date" id="moveIn" name="moveIn"></div>
+      <div class="field"><label for="moveOut">Move-out date</label><input type="date" id="moveOut" name="moveOut"></div>
+    </div>
+
+    <h2>Personal Information</h2>
+    <p class="hint">Proof of ID required upon signing the contract.</p>
+    <div class="field"><label for="fullName">First and last name</label><input id="fullName" name="fullName" autocomplete="name"></div>
+    <div class="row">
+      <div class="field"><label for="dob">Date of birth</label><input type="date" id="dob" name="dob" autocomplete="bday"></div>
+      <div class="field"><label for="phone">Phone</label><input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="604-555-1234"></div>
+    </div>
+    <div class="field"><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="email"></div>
+
+    <div class="field">
+      <span class="lbl">Do you smoke?</span>
+      <div class="opts">
+        <label><input type="radio" name="smoke" value="never"> Never</label>
+        <label><input type="radio" name="smoke" value="occasionally"> Occasionally</label>
+        <label><input type="radio" name="smoke" value="regularly"> Regularly</label>
+      </div>
+    </div>
+    <div class="field">
+      <span class="lbl">Do you use marijuana or any other kind of drugs?</span>
+      <div class="opts">
+        <label><input type="radio" name="drugs" value="never"> Never</label>
+        <label><input type="radio" name="drugs" value="occasionally"> Occasionally</label>
+        <label><input type="radio" name="drugs" value="regularly"> Regularly</label>
+      </div>
+    </div>
+
+    <div class="field"><label for="currentAddress">Current address</label><input id="currentAddress" name="currentAddress" autocomplete="street-address"></div>
+    <div class="field"><label for="reasonLeaving">Reason for leaving</label><textarea id="reasonLeaving" name="reasonLeaving" rows="2"></textarea></div>
+
+    <h2>School</h2>
+    <div class="field">
+      <div class="opts">
+        <label><input type="radio" name="schoolStatus" value="student"> I am currently in school</label>
+        <label><input type="radio" name="schoolStatus" value="none"> I am not in school</label>
+      </div>
+    </div>
+    <div class="cond" data-show="schoolStatus=student">
+      <div class="field"><label for="school">School</label><input id="school" name="school"></div>
+      <div class="field"><label for="fieldOfStudy">Field of study</label><input id="fieldOfStudy" name="fieldOfStudy"></div>
+      <div class="field"><label for="completionDate">Date of completion (expected)</label><input type="date" id="completionDate" name="completionDate"></div>
+    </div>
+
+    <h2>Employment</h2>
+    <div class="field">
+      <div class="opts">
+        <label><input type="radio" name="employmentStatus" value="employed"> I am currently employed</label>
+        <label><input type="radio" name="employmentStatus" value="none"> I am not employed</label>
+      </div>
+    </div>
+    <div class="cond" data-show="employmentStatus=employed">
+      <div class="field"><label for="company">Company</label><input id="company" name="company"></div>
+      <div class="row">
+        <div class="field"><label for="workTitle">Work title</label><input id="workTitle" name="workTitle"></div>
+        <div class="field"><label for="workLength">Length of time</label><input id="workLength" name="workLength" placeholder="e.g. 2 years"></div>
+      </div>
+    </div>
+
+    <h2>References</h2>
+    <p class="hint">If you do not have one of these references, please explain why.</p>
+
+    <h3>Previous landlord</h3>
+    <div class="field">
+      <div class="opts">
+        <label><input type="radio" name="landlordRef" value="provide"> I can provide a landlord reference</label>
+        <label><input type="radio" name="landlordRef" value="cannot"> I cannot provide one</label>
+      </div>
+    </div>
+    <div class="cond" data-show="landlordRef=provide">
+      <div class="row">
+        <div class="field"><label for="landlordName">Landlord name</label><input id="landlordName" name="landlordName"></div>
+        <div class="field"><label for="landlordPhone">Phone</label><input type="tel" id="landlordPhone" name="landlordPhone"></div>
+      </div>
+    </div>
+    <div class="cond" data-show="landlordRef=cannot">
+      <div class="field"><label for="landlordExplain">Please explain why you cannot provide a landlord reference</label><textarea id="landlordExplain" name="landlordExplain" rows="3"></textarea></div>
+    </div>
+
+    <h3>Employer</h3>
+    <div class="field">
+      <div class="opts">
+        <label><input type="radio" name="employerRef" value="provide"> I can provide an employer reference</label>
+        <label><input type="radio" name="employerRef" value="cannot"> I cannot provide one</label>
+      </div>
+    </div>
+    <div class="cond" data-show="employerRef=provide">
+      <div class="row">
+        <div class="field"><label for="employerName">Employer name</label><input id="employerName" name="employerName"></div>
+        <div class="field"><label for="employerTitle">Title</label><input id="employerTitle" name="employerTitle"></div>
+      </div>
+      <div class="field"><label for="employerCompany">Company</label><input id="employerCompany" name="employerCompany"></div>
+      <div class="field">
+        <label for="employerPhone">Employer’s personal phone number</label>
+        <p class="warn">⚠ Please provide your <strong>employer’s personal contact number</strong> (e.g. their cell phone) — <strong>not the business or company phone number</strong>.</p>
+        <input type="tel" id="employerPhone" name="employerPhone">
+        <label class="check"><input type="checkbox" name="employerPersonalConfirm"> I confirm this is my employer’s personal number, not the company’s business line.</label>
+      </div>
+    </div>
+    <div class="cond" data-show="employerRef=cannot">
+      <div class="field"><label for="employerExplain">Please explain why you cannot provide an employer reference</label><textarea id="employerExplain" name="employerExplain" rows="3"></textarea></div>
+    </div>
+
+    <h2>Authorization</h2>
+    <div class="field">
+      <label class="check"><input type="checkbox" name="agree"> I hereby state that the information contained herein is true and I authorize my references as listed above to release information regarding my employment and tenancies.</label>
+    </div>
+    <div class="row">
+      <div class="field"><label for="signature">Signature <span class="hint-inline">(type your full name as an electronic signature)</span></label><input id="signature" name="signature"></div>
+      <div class="field"><label for="signDate">Date</label><input type="date" id="signDate" name="signDate"></div>
+    </div>
+
+    <div id="formError" class="form-error" role="alert" hidden></div>
+    <button type="submit" id="submit">Submit application</button>
+    <p id="remaining" class="remaining"></p>
+  </form>
+
+  <section id="done" hidden>
+    <h2>Thank you!</h2>
+    <p>Your application has been submitted. We’ll be in touch. Remember that the room is only held once a deposit is paid.</p>
+  </section>
+</main>
+<script src="validate.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
