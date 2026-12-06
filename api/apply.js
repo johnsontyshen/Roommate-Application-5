@@ -1,5 +1,5 @@
 const nodemailer = require('nodemailer');
-const { validate } = require('../public/validate.js');
+const { validate, shortStay } = require('../public/validate.js');
 const roomsData = require('../public/rooms.json');
 
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -12,8 +12,9 @@ const label = { never: 'Never', occasionally: 'Occasionally', regularly: 'Regula
 function buildEmail(d, room) {
   const sections = [
     ['Room & Dates', [
-      ['Room', room.label + (room.rent ? ` ($${room.rent}/month)` : '')],
-      ['Move-in date', d.moveIn], ['Move-out date', d.moveOut]]],
+      ['Room', room.label], ['Monthly rent (entered by applicant)', '$' + String(d.rent).replace(/^\$/, '')],
+      ['Move-in date', d.moveIn], ['Move-out date', d.moveOut],
+      ...(shortStay(d.moveIn, d.moveOut) ? [['NOTE', 'Stay is shorter than the 6-month minimum - review / approve verbally']] : [])]],
     ['Personal Information', [
       ['Name', d.fullName], ['Date of birth', d.dob], ['Phone', d.phone], ['Email', d.email],
       ['Smoking', label[d.smoke]], ['Marijuana / other drugs', label[d.drugs]],

@@ -58,7 +58,9 @@
     return first;
   }
   function liveRemaining() {
-    const n = Object.keys(AppValidate.validate(data(), rooms)).length;
+    const dd = data();
+    document.getElementById('stayNote').hidden = !AppValidate.shortStay(dd.moveIn, dd.moveOut);
+    const n = Object.keys(AppValidate.validate(dd, rooms)).length;
     document.getElementById('remaining').textContent = n ? `${n} required item${n === 1 ? '' : 's'} still to complete` : 'Everything is complete – ready to submit';
   }
 

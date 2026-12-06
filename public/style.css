@@ -27,6 +27,7 @@ figure { margin:12px 0 0; }
 figure img { width:100%; border-radius:10px; border:1px solid var(--line); display:block; }
 figcaption { color:var(--muted); font-size:.85rem; margin-top:4px; }
 .invalid input:not([type=radio]):not([type=checkbox]), .invalid select, .invalid textarea { border-color:var(--err); background:#fff6f5; }
+.note { background:#fff8e1; border:1px solid #f0dd9a; border-radius:8px; padding:8px 12px; font-size:.88rem; margin:6px 0 0; }
 .err { color:var(--err); font-size:.88rem; margin-top:4px; }
 .form-error { background:#fdecea; color:var(--err); border:1px solid #f3b5b0; border-radius:8px; padding:10px 14px; margin-top:20px; }
 button { margin-top:22px; width:100%; padding:14px; font:inherit; font-weight:700; color:#fff; background:var(--accent); border:0; border-radius:10px; cursor:pointer; }

@@ -26,6 +26,15 @@
     return d.length === 10;
   }
 
+  // True when move-out is earlier than 6 months after move-in (a note, never an error).
+  function shortStay(moveIn, moveOut) {
+    if (!moveIn || !moveOut) return false;
+    const a = new Date(moveIn + 'T00:00:00'), b = new Date(moveOut + 'T00:00:00');
+    if (isNaN(a) || isNaN(b) || b <= a) return false;
+    const min = new Date(a); min.setMonth(min.getMonth() + 6);
+    return b < min;
+  }
+
   const req = (v) => String(v == null ? '' : v).trim() !== '';
   const checked = (v) => v === true || v === 'true';
 
@@ -37,7 +46,8 @@
     need('room', 'Please select a room.');
     if (req(d.room) && rooms && !rooms.some((r) => r.id === d.room && r.available))
       e.room = 'That room is no longer available. Please choose another.';
-    need('moveIn'); need('moveOut');
+    need('rent', 'Please enter the monthly rent.'); need('moveIn'); need('moveOut');
+    if (req(d.rent) && !(Number(String(d.rent).replace(/[$,\s]/g, '')) > 0)) e.rent = 'Please enter a valid monthly rent amount.';
     if (req(d.moveIn) && req(d.moveOut) && d.moveOut <= d.moveIn)
       e.moveOut = 'Move-out date must be after the move-in date.';
 
@@ -82,5 +92,5 @@
     return e;
   }
 
-  return { validate, checkEmployerPhone, validPhone };
+  return { validate, checkEmployerPhone, validPhone, shortStay };
 });
