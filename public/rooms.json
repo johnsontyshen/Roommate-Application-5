@@ -1,13 +1,13 @@
 {
   "_help": "Set \"available\": true/false for each room. Optionally add \"rent\": 1000 to show a monthly rent. Redeploy after editing.",
   "rooms": [
-    { "id": "1", "label": "Room 1", "available": true },
+    { "id": "1", "label": "Room 1", "available": false },
     { "id": "2", "label": "Room 2", "available": false },
     { "id": "3", "label": "Room 3", "available": false },
     { "id": "4", "label": "Room 4", "available": false },
     { "id": "5", "label": "Room 5", "available": false },
     { "id": "6", "label": "Room 6", "available": true },
-    { "id": "A", "label": "Room A", "available": true },
-    { "id": "B", "label": "Room B", "available": false }
+    { "id": "A", "label": "Room A", "available": false },
+    { "id": "B", "label": "Room B", "available": true }
   ]
 }
